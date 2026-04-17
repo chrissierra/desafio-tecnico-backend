@@ -7,6 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { Request, Response } from 'express';
+import { InvalidUsernameException } from '../../github/domain/exceptions/invalid-username.exception';
 
 @Catch()
 export class HttpExceptionFilter implements ExceptionFilter {
@@ -20,7 +21,10 @@ export class HttpExceptionFilter implements ExceptionFilter {
     let status: number;
     let message: string | object;
 
-    if (exception instanceof HttpException) {
+    if (exception instanceof InvalidUsernameException) {
+      status = HttpStatus.BAD_REQUEST;
+      message = exception.message;
+    } else if (exception instanceof HttpException) {
       status = exception.getStatus();
       const exResponse = exception.getResponse();
       message = typeof exResponse === 'string' ? exResponse : exResponse;

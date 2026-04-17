@@ -1,5 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
-import { ERROR_MESSAGES } from '../../../common/constants/errors.constants';
+import { InvalidUsernameException } from '../exceptions/invalid-username.exception';
 
 export class Username {
   private static readonly VALID_PATTERN = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$/;
@@ -10,7 +9,7 @@ export class Username {
     const trimmed = raw.trim().toLowerCase();
 
     if (!trimmed || trimmed.length > 39 || !Username.VALID_PATTERN.test(trimmed)) {
-      throw new BadRequestException(ERROR_MESSAGES.INVALID_USERNAME);
+      throw new InvalidUsernameException(raw);
     }
 
     this.value = trimmed;
